@@ -136,6 +136,7 @@ dialog li + li { margin-top: 9px; }
 .art-base .base-hair { fill: #fffefa; }
 .art-base .face-detail { stroke: var(--skin-features, #382c46); }
 .model-art.has-hair .base-hair { display: none; }
+.model-art.covers-top .under-top, .model-art.covers-bottom .under-bottom { display: none; }
 .garment { fill: white; }
 .garment .detail, .art-base .detail { fill: none; pointer-events: none; }
 .model-art .garment [data-part] { pointer-events: visiblePainted; cursor: crosshair; }

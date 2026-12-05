@@ -1,14 +1,15 @@
 "use strict";
 
 const CACHE_PREFIX = "atelie-de-papel-";
-const CACHE_NAME = CACHE_PREFIX + "3";
+const CACHE_NAME = CACHE_PREFIX + "4";
 const landing = new URL("./", self.location);
-const index = new URL("./index.html?v=3", self.location);
+const index = new URL("./index.html?v=4", self.location);
 const appFiles = new Set([
   index.href,
-  "./styles.css?v=3",
-  "./js/catalogo.js?v=2",
-  "./js/provador.js?v=2",
+  "./styles.css?v=4",
+  "./js/catalogo.js?v=4",
+  "./js/fantasias.js?v=4",
+  "./js/provador.js?v=4",
   "./js/instalacao.js?v=3",
   "./manifest.webmanifest",
   "./icons/app-192.png",

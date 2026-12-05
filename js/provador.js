@@ -57,19 +57,19 @@
   }
 
   function drawPiece(piece, options = {}) {
-    const { stage = false, back = false, complete = false } = options;
+    const { stage = false, section = "front", complete = false } = options;
     const colors = look().colors.get(piece.id);
-    const shapes = (parts, behind) => parts.map(({ label, path }, index) => {
-      const key = behind ? "atras-" + index : String(index);
+    const shapes = (parts, prefix = "") => parts.map(({ label, path }, index) => {
+      const key = prefix + index;
       const paint = colors?.[key] ?? "#ffffff";
       const mirror = piece.mirrored && index % 2 === 1 ? ' transform="translate(260 0) scale(-1 1)"' : "";
       const hitArea = stage ? ` data-part="${key}" role="button" tabindex="0" aria-label="${piece.name}, ${label}"` : ` data-part="${key}"`;
       return `<path d="${path}" fill="${paint}"${mirror}${hitArea}/>`;
     }).join("");
 
-    let drawing = back || complete ? shapes(piece.back, true) : "";
-    if (!back) {
-      drawing += shapes(piece.parts, false);
+    let drawing = section === "back" || complete ? shapes(piece.back, "atras-") : "";
+    if (section === "front" || complete) {
+      drawing += shapes(piece.parts);
       if (piece.details) {
         drawing += `<path class="detail" d="${piece.details}"/>`;
         if (piece.mirrored) {
@@ -77,14 +77,24 @@
         }
       }
     }
+    if (section === "head" || complete) drawing += shapes(piece.head ?? [], "head-");
     return `<g class="garment" data-piece="${piece.id}">${drawing}</g>`;
   }
 
   function renderStage() {
-    const worn = [...look().worn.values()].sort((a, b) => layers[a.slot] - layers[b.slot]);
-    const back = worn.filter(piece => piece.back.length).map(piece => drawPiece(piece, { stage: true, back: true }));
-    ui.drawing.innerHTML = back.join("") + models[model] + worn.map(piece => drawPiece(piece, { stage: true })).join("");
-    ui.drawing.classList.toggle("has-hair", look().worn.has("hair"));
+    const slots = look().worn;
+    const worn = [...slots.values()].sort((a, b) => layers[a.slot] - layers[b.slot]);
+    const back = worn.filter(piece => piece.back.length).map(piece => drawPiece(piece, { stage: true, section: "back" }));
+    const front = [
+      ...worn.map(piece => ({ order: layers[piece.slot], art: drawPiece(piece, { stage: true }) })),
+      ...worn.filter(piece => piece.head?.length).map(piece => ({
+        order: layers.headpiece, art: drawPiece(piece, { stage: true, section: "head" }),
+      })),
+    ].sort((a, b) => a.order - b.order);
+    ui.drawing.innerHTML = back.join("") + models[model] + front.map(layer => layer.art).join("");
+    ui.drawing.classList.toggle("has-hair", slots.has("hair"));
+    ui.drawing.classList.toggle("covers-top", slots.has("top") || slots.has("outfit"));
+    ui.drawing.classList.toggle("covers-bottom", slots.has("bottom") || slots.has("outfit"));
     ui.drawing.setAttribute("aria-label", "Modelo " + model + " no palco");
     ui.dropLabel.hidden = worn.length > 0;
     ui.clearLook.disabled = worn.length === 0;
@@ -113,8 +123,7 @@
 
   function renderCategories() {
     const available = new Set(pieces.filter(piece => piece.models.includes(model)).map(piece => piece.category));
-    const fallback = categories.find(item => available.has(item.id));
-    if (!available.has(category)) category = fallback.id;
+    if (!available.has(category)) category = "roupas";
     ui.categoryList.innerHTML = categories.filter(item => available.has(item.id)).map(item => `
       <button class="category" type="button" data-category="${item.id}" aria-pressed="${item.id === category}">
         ${icon(item.icon)}${item.label}
@@ -155,11 +164,11 @@
 
   function wear(piece) {
     const { worn } = look();
-    if (piece.slot === "dress") {
+    if (piece.slot === "outfit") {
       worn.delete("top");
       worn.delete("bottom");
     } else if (piece.slot === "top" || piece.slot === "bottom") {
-      worn.delete("dress");
+      worn.delete("outfit");
     }
     worn.set(piece.slot, piece);
     look().selected = piece.id;

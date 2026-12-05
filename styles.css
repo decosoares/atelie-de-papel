@@ -55,6 +55,16 @@ h2 { font-size: 1.25rem; font-weight: 850; letter-spacing: -.044em; }
 .model-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-bottom: 12px; background: #f5f1f8; border-radius: 11px; }
 .model-switch button { min-height: 36px; border: 0; border-radius: 8px; background: transparent; font-size: .875rem; font-weight: 750; color: var(--muted); }
 .model-switch button[aria-pressed="true"] { background: white; color: var(--violet-dark); box-shadow: 0 1px 4px #2b174220; }
+.skin-control { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 8px; margin-bottom: 10px; }
+.skin-control h3 { color: var(--muted); font-size: .84rem; font-weight: 750; }
+.skin-options { display: flex; align-items: center; gap: 2px; max-width: 100%; }
+.skin-options .swatch, .skin-creator { width: 30px; height: 30px; }
+.skin-options .swatches { gap: 1px; }
+.skin-creator { position: relative; display: grid; place-items: center; flex: none; border: 1px dashed #a98be2; border-radius: 50%; background: #f7f2ff; color: var(--violet-dark); }
+.skin-creator:hover { background: var(--lilac); }
+.skin-creator.is-custom { border: 2px solid var(--violet); }
+.skin-creator:focus-within { outline: 3px solid var(--violet); outline-offset: 3px; }
+.skin-creator input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .stage { position: relative; display: grid; place-items: center; flex: 1; min-height: 413px; overflow: hidden; isolation: isolate; border-radius: 16px; border: 1px dashed #d8c8ef; background: #f8f3ff; touch-action: manipulation; }
 .stage-pattern { position: absolute; inset: 0; z-index: -2; background-image: linear-gradient(90deg, #b99fde25 1px, transparent 1px), linear-gradient(#b99fde25 1px, transparent 1px); background-size: 22px 22px; mask-image: radial-gradient(ellipse at center, transparent 22%, #000 78%); }
 .stage::before { content: ""; position: absolute; z-index: -1; width: 58%; height: 78%; border-radius: 50% 50% 12% 12%; background: #fbf8ff; border: 1px solid #f1e7fc; }
@@ -119,7 +129,9 @@ dialog ol { padding-left: 22px; line-height: 1.5; }
 dialog li + li { margin-top: 9px; }
 
 .art-base, .garment { stroke: #382c46; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
-.art-base { fill: #fffefa; }
+.art-base { fill: var(--skin-tone, #fffefa); }
+.art-base .base-hair { fill: #fffefa; }
+.art-base .face-detail { stroke: var(--skin-features, #382c46); }
 .model-art.has-hair .base-hair { display: none; }
 .garment { fill: white; }
 .garment .detail, .art-base .detail { fill: none; pointer-events: none; }

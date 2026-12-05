@@ -32,8 +32,8 @@
     <path d="M120 76v16l-13 6 10 17h27l10-17-14-6V76"/>
     <path d="M107 55c-8-6-11 5-6 11 1 2 4 2 6 2m46-13c8-6 11 5 6 11-1 2-4 2-6 2"/>
     <path d="M104 45c0-17 12-25 26-25s26 8 26 25l-2 16c-2 12-12 24-24 24s-22-12-24-24Z"/>
-    <path class="detail" d="M112 51q5-3 10-1m16 0q5-2 10 1m-19 3-2 10 4 1m-7 7q6 4 12-1"/>
-    <path d="M116 56h1m26 0h1" stroke-width="3"/>
+    <path class="detail face-detail" d="M112 51q5-3 10-1m16 0q5-2 10 1m-19 3-2 10 4 1m-7 7q6 4 12-1"/>
+    <path class="face-detail" d="M116 56h1m26 0h1" stroke-width="3"/>
   `;
   const models = {
     feminino: floor + `<g class="art-base">
@@ -48,7 +48,7 @@
         <path d="M103 54c-5-12-2-27 9-34 11-7 30-6 40 4 7 8 9 17 5 30l-3 1c0-10-8-15-17-25-7 9-21 12-30 15l-1 10Z"/>
         <path class="detail" d="M110 37q13-4 19-11m10 0q10 5 14 14"/>
       </g>
-      <path class="detail" d="m110 56 2-1m36 1-2-1"/>
+      <path class="detail face-detail" d="m110 56 2-1m36 1-2-1"/>
     </g>`,
     masculino: floor + `<g class="art-base">
       <path d="M95 174c-4 19-1 48 6 75l8 43-3 59-5 16c-3 6-10 8-11 13 5 4 24 1 30-3l3-18 5-65 2-66 2 66 5 65 3 18c6 4 25 7 30 3-1-5-8-7-11-13l-5-16-3-59 8-43c7-27 10-56 6-75Z"/>
@@ -318,6 +318,11 @@
     ["Azul", "#5a94f4"], ["Roxo", "#9163ed"], ["Lilás", "#c88aeb"],
     ["Grafite", "#483c5a"], ["Branco", "#ffffff"],
   ];
+  const skinTones = [
+    ["Papel", "#fffefa"], ["Claro rosado", "#f8dbc9"], ["Claro dourado", "#eac3a0"],
+    ["Bege oliva", "#d1ab82"], ["Marrom dourado", "#bb8a5e"], ["Marrom quente", "#a77051"],
+    ["Marrom avermelhado", "#895544"], ["Marrom profundo", "#694234"],
+  ];
 
-  window.Atelie = { categories, layers, models, pieces, palette };
+  window.Atelie = { categories, layers, models, pieces, palette, skinTones };
 })();

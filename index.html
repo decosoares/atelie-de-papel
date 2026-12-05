@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf7f2">
   <title>Meu provador • Ateliê de Papel</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="js/catalogo.js" defer></script>
-  <script src="js/provador.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script src="js/catalogo.js?v=2" defer></script>
+  <script src="js/provador.js?v=2" defer></script>
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -55,6 +55,16 @@
           <button type="button" data-model="feminino" aria-pressed="true">Feminino</button>
           <button type="button" data-model="masculino" aria-pressed="false">Masculino</button>
         </div>
+        <div class="skin-control" role="group" aria-labelledby="skin-heading">
+          <h3 id="skin-heading">Tom de pele</h3>
+          <div class="skin-options">
+            <div class="swatches skin-swatches" id="skin-swatches"></div>
+            <label class="skin-creator" title="Criar tom de pele">
+              <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
+              <input type="color" id="custom-skin" value="#fffefa" aria-label="Criar tom de pele">
+            </label>
+          </div>
+        </div>
         <div class="stage" id="drop-stage">
           <div class="stage-pattern" aria-hidden="true"></div>
           <svg class="stage-star stage-star-one" aria-hidden="true"><use href="#i-sparkle"/></svg>
@@ -101,6 +111,7 @@
     </div>
     <ol>
       <li>Escolha um personagem e toque em uma peça do guarda-roupa ou arraste a ilustração até o palco.</li>
+      <li>Em “Tom de pele”, escolha uma cor pronta ou use o botão + para criar a sua.</li>
       <li>Escolha uma cor e toque em uma área da roupa para preencher. Use a borracha para voltar uma área ao branco.</li>
       <li>Selecione uma peça na lista abaixo do palco para limpar todas as cores dela. Use o × para tirar a peça ou “Limpar look” para tirar todas.</li>
     </ol>

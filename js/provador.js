@@ -1,15 +1,17 @@
 "use strict";
 
 (() => {
-  const { categories, layers, models, pieces, palette } = window.Atelie;
+  const { categories, layers, models, pieces, palette, skinTones } = window.Atelie;
   const byId = Object.fromEntries(pieces.map(piece => [piece.id, piece]));
   const byCategory = Object.fromEntries(categories.map(category => [category.id, category]));
-  const newLook = () => ({ worn: new Map(), colors: new Map(), selected: null });
+  const newLook = () => ({ worn: new Map(), colors: new Map(), selected: null, skinTone: skinTones[0][1] });
   const looks = { feminino: newLook(), masculino: newLook() };
   const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 
   const ui = {
     modelSwitch: document.querySelector(".model-switch"),
+    skinSwatches: document.querySelector("#skin-swatches"),
+    customSkin: document.querySelector("#custom-skin"),
     drawing: document.querySelector("#model-art"),
     stage: document.querySelector("#drop-stage"),
     dropLabel: document.querySelector("#drop-label"),
@@ -32,6 +34,27 @@
   let paintTap = null;
   let ignoreClick = false;
   const look = () => looks[model];
+
+  function swatchButtons(colors) {
+    return colors.map(([name, hex]) => `
+      <button type="button" class="swatch" data-color="${hex}" style="--swatch:${hex}" title="${name}" aria-label="${name}" aria-pressed="false"></button>`).join("");
+  }
+
+  function renderSkinTone() {
+    const tone = look().skinTone;
+    const [red, green, blue] = tone.slice(1).match(/../g).map(channel => {
+      const value = parseInt(channel, 16) / 255;
+      return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+    });
+    const luminance = 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+    ui.drawing.style.setProperty("--skin-tone", tone);
+    ui.drawing.style.setProperty("--skin-features", luminance < 0.12 ? "#ffe6d7" : "#382c46");
+    if (ui.customSkin.value !== tone) ui.customSkin.value = tone;
+    ui.customSkin.parentElement.classList.toggle("is-custom", !skinTones.some(([, hex]) => hex === tone));
+    for (const swatch of ui.skinSwatches.querySelectorAll("[data-color]")) {
+      swatch.setAttribute("aria-pressed", swatch.dataset.color === tone);
+    }
+  }
 
   function drawPiece(piece, options = {}) {
     const { stage = false, back = false, complete = false } = options;
@@ -250,11 +273,27 @@
     for (const option of ui.modelSwitch.querySelectorAll("[data-model]")) {
       option.setAttribute("aria-pressed", option === button);
     }
+    renderSkinTone();
     renderStage();
     renderCategories();
     renderCatalog();
     announce("Modelo " + model + " no palco.");
   });
+
+  ui.skinSwatches.innerHTML = swatchButtons(skinTones);
+  ui.skinSwatches.addEventListener("click", event => {
+    const swatch = event.target.closest("[data-color]");
+    if (!swatch) return;
+    look().skinTone = swatch.dataset.color;
+    renderSkinTone();
+  });
+  function applyCustomSkin() {
+    if (look().skinTone === ui.customSkin.value) return;
+    look().skinTone = ui.customSkin.value;
+    renderSkinTone();
+  }
+  ui.customSkin.addEventListener("input", applyCustomSkin);
+  ui.customSkin.addEventListener("change", applyCustomSkin);
 
   ui.categoryList.addEventListener("click", event => {
     const button = event.target.closest("[data-category]");
@@ -307,8 +346,7 @@
     announce("As cores da peça foram limpas.");
   });
 
-  ui.swatches.innerHTML = palette.map(([name, hex]) => `
-    <button type="button" class="swatch" data-color="${hex}" style="--swatch:${hex}" title="${name}" aria-label="${name}" aria-pressed="false"></button>`).join("");
+  ui.swatches.innerHTML = swatchButtons(palette);
   ui.swatches.addEventListener("click", event => {
     const swatch = event.target.closest("[data-color]");
     if (swatch) selectColor(swatch.dataset.color);
@@ -344,6 +382,7 @@
   document.querySelector("#open-help").addEventListener("click", () => ui.helpDialog.showModal());
 
   selectColor(color);
+  renderSkinTone();
   renderStage();
   renderCategories();
   renderCatalog();

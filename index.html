@@ -2,12 +2,17 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#faf7f2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
   <title>Meu provador • Ateliê de Papel</title>
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/app-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css?v=3">
   <script src="js/catalogo.js?v=2" defer></script>
   <script src="js/provador.js?v=2" defer></script>
+  <script src="js/instalacao.js?v=3" defer></script>
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -27,15 +32,19 @@
     <symbol id="i-eraser" viewBox="0 0 24 24"><path d="m5 16-2-2a2 2 0 0 1 0-2.8l8-8a2 2 0 0 1 2.8 0l6 6a2 2 0 0 1 0 2.8L13 19H8l-3-3Zm2-8 10 7m-4 4h8"/></symbol>
     <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V5a1.5 1.5 0 0 1 3 0v6-2a1.5 1.5 0 0 1 3 0v2-1a1.5 1.5 0 0 1 3 0v2a1.5 1.5 0 0 1 3 0v3a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.7-2.3l-4-5a1.6 1.6 0 0 1 2.4-2L8 13Z"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-install" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
   </svg>
 
   <header class="site-header">
     <div class="header-content">
-      <a class="brand" href="index.html">
-        <span class="brand-icon"><svg class="icon"><use href="#i-sparkle"/></svg><i></i></span>
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true"><svg class="icon"><use href="#i-sparkle"/></svg><i></i></span>
         <span>Ateliê <strong>de Papel</strong></span>
-      </a>
-      <button class="help-button" type="button" id="open-help"><svg class="icon"><use href="#i-help"/></svg> Como brincar</button>
+      </div>
+      <div class="header-actions">
+        <button class="help-button install-button" type="button" id="install-app" hidden><svg class="icon" aria-hidden="true"><use href="#i-install"/></svg> Instalar</button>
+        <button class="help-button" type="button" id="open-help" aria-label="Como brincar"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg><span>Como brincar</span></button>
+      </div>
     </div>
   </header>
 
@@ -115,6 +124,17 @@
       <li>Escolha uma cor e toque em uma área da roupa para preencher. Use a borracha para voltar uma área ao branco.</li>
       <li>Selecione uma peça na lista abaixo do palco para limpar todas as cores dela. Use o × para tirar a peça ou “Limpar look” para tirar todas.</li>
     </ol>
+  </dialog>
+  <dialog id="install-dialog" aria-labelledby="install-heading">
+    <div class="dialog-heading">
+      <h2 id="install-heading">Instalar o provador</h2>
+      <form method="dialog"><button class="dialog-close" aria-label="Fechar"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form>
+    </div>
+    <ul>
+      <li><strong>Android ou computador.</strong> No Chrome ou Edge, abra o menu do navegador e procure <strong>Instalar app</strong> ou <strong>Adicionar à tela inicial</strong>.</li>
+      <li><strong>iPhone ou iPad.</strong> No Safari, toque em <strong>Compartilhar</strong> e em <strong>Adicionar à Tela de Início</strong>. Ative <strong>Abrir como App da Web</strong> se essa opção aparecer, depois toque em <strong>Adicionar</strong>.</li>
+    </ul>
+    <p>Depois, abra o provador pelo ícone do Ateliê de Papel.</p>
   </dialog>
 </body>
 </html>

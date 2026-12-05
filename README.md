@@ -2,6 +2,12 @@
 
 Abra `index.html` no navegador para brincar. O protótipo roda localmente e dispensa instalação, servidor e bibliotecas externas.
 
+## Instalar
+
+Abra o [provador no GitHub Pages](https://decosoares.github.io/atelie-de-papel/) e use **Instalar**. No iPhone ou iPad, abra no Safari e use **Compartilhar → Adicionar à Tela de Início**. Ative **Abrir como App da Web** se aparecer.
+
+Abra o app pelo ícone **Ateliê**. Ele usa tela cheia quando o navegador oferece esse modo e abre em uma janela própria nos demais navegadores compatíveis. Depois do primeiro acesso com internet, também funciona offline.
+
 ## Arquivos
 
 | Arquivo | Responsabilidade |
@@ -10,6 +16,10 @@ Abra `index.html` no navegador para brincar. O protótipo roda localmente e disp
 | `styles.css` | Interface responsiva e estilos dos desenhos. |
 | `js/catalogo.js` | Desenhos SVG, áreas pintáveis, categorias e camadas. |
 | `js/provador.js` | Looks, troca de modelo, pintura e arraste com Pointer Events. |
+| `manifest.webmanifest` e `icons/` | Nome, ícones e modo de abertura do app instalado. |
+| `js/instalacao.js` e `sw.js` | Instalação e arquivos disponíveis offline. |
+
+Ao alterar arquivos do app, atualize suas versões no HTML e em `appFiles` no service worker. Incremente também a versão do cache e a da página salva para uso offline.
 
 ## Como brincar
 

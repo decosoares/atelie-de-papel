@@ -13,18 +13,18 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; color: var(--ink); background-color: var(--paper); background-image: radial-gradient(#e3d8d4 0.7px, transparent 0.7px); background-size: 18px 18px; }
-button, a { -webkit-tap-highlight-color: transparent; }
-button { font: inherit; color: inherit; cursor: pointer; }
-a { color: inherit; text-decoration: none; }
-button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
+html { overscroll-behavior: none; }
+body { margin: 0; padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); color: var(--ink); background-color: var(--paper); background-image: radial-gradient(#e3d8d4 0.7px, transparent 0.7px); background-size: 18px 18px; }
+button { -webkit-tap-highlight-color: transparent; font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
 button:disabled { cursor: default; opacity: .55; }
 .icon-library { position: absolute; width: 0; height: 0; overflow: hidden; }
 .icon { width: 1.15em; height: 1.15em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.site-header { background: #fffdfc; border-bottom: 1px solid #eee6e6; }
+.site-header { padding-top: env(safe-area-inset-top, 0px); background: #fffdfc; border-bottom: 1px solid #eee6e6; }
 .header-content { width: min(1216px, 100% - 64px); height: 72px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.header-actions { display: flex; gap: 8px; }
 .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 1.26rem; font-weight: 850; letter-spacing: -.045em; white-space: nowrap; }
 .brand strong { color: var(--violet); }
 .brand-icon { position: relative; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--violet); color: white; }
@@ -33,6 +33,8 @@ button:disabled { cursor: default; opacity: .55; }
 .help-button, .text-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border: 0; font-size: .875rem; font-weight: 700; background: transparent; }
 .help-button { min-height: 40px; padding: 0 13px; border: 1px solid var(--line); border-radius: 10px; background: white; color: var(--violet-dark); }
 .help-button:hover, .text-button:not(:disabled):hover { background: var(--lilac); color: var(--violet-dark); }
+.install-button { border-color: #dccdf8; background: #f8f3ff; }
+.install-button[hidden] { display: none; }
 .text-button { min-height: 36px; padding: 0 8px; color: var(--muted); border-radius: 8px; white-space: nowrap; }
 
 .app { width: min(1216px, 100% - 64px); margin: 0 auto; padding: 32px 0 26px; }
@@ -125,8 +127,9 @@ dialog { max-width: min(480px, 100% - 32px); padding: 22px; border: 1px solid va
 dialog::backdrop { background: #28163c70; }
 .dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .dialog-close { display: grid; place-items: center; width: 38px; height: 38px; border: 0; border-radius: 8px; background: var(--lilac); color: var(--violet-dark); }
-dialog ol { padding-left: 22px; line-height: 1.5; }
+dialog ol, dialog ul { padding-left: 22px; line-height: 1.5; }
 dialog li + li { margin-top: 9px; }
+#install-dialog p { color: var(--muted); line-height: 1.45; }
 
 .art-base, .garment { stroke: #382c46; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
 .art-base { fill: var(--skin-tone, #fffefa); }
@@ -162,7 +165,7 @@ dialog li + li { margin-top: 9px; }
   .section-icon { width: 33px; height: 33px; }
   .model-switch { margin-bottom: 8px; padding: 3px; }
   .model-switch button { min-height: 32px; }
-  .stage-panel { position: sticky; top: 4px; z-index: 2; }
+  .stage-panel { position: sticky; top: max(4px, env(safe-area-inset-top, 0px)); z-index: 2; }
   .stage { min-height: 214px; }
   .model-art { height: clamp(170px, 27dvh, 280px); margin-bottom: 24px; }
   .stage::before { width: min(56%, 230px); }
@@ -183,6 +186,12 @@ dialog li + li { margin-top: 9px; }
   .quick-tip { margin-top: 11px; }
 }
 @media (max-width: 480px) {
+  .header-content { gap: 7px; }
+  .header-actions { gap: 5px; }
+  .brand { gap: 8px; font-size: 1.08rem; }
+  .brand-icon { width: 34px; height: 34px; }
+  .header-actions .help-button { min-width: 40px; padding-inline: 8px; }
+  #open-help span { display: none; }
   .category { padding-inline: 7px; font-size: .77rem; }
   .category .icon { display: none; }
   .palette-controls { grid-template-columns: minmax(0, 1fr) auto; }

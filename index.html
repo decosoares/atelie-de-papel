@@ -9,7 +9,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" href="icons/app-192.png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
   <script src="js/catalogo.js?v=4" defer></script>
   <script src="js/fantasias.js?v=4" defer></script>
   <script src="js/provador.js?v=4" defer></script>
@@ -20,6 +20,20 @@
     <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2c.8 6.4 3.6 9.2 10 10-6.4.8-9.2 3.6-10 10-.8-6.4-3.6-9.2-10-10C8.4 11.2 11.2 8.4 12 2Z"/></symbol>
     <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.7 9a2.4 2.4 0 1 1 4 2c-1 .7-1.7 1.2-1.7 2.5M12 17h.01"/></symbol>
     <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><path d="M5 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1"/></symbol>
+    <symbol id="portrait-feminino" viewBox="0 0 36 36">
+      <rect x="1" y="1" width="34" height="34" rx="10" fill="#f0e2fc" stroke="none"/>
+      <path fill="#956ac9" d="M8.5 16c0-6 3.9-9.6 9.5-9.6s9.5 3.6 9.5 9.6c0 4.2-.2 7.2 2 9.1-2.1 2.2-5.2 2.9-8.5 1.8h-6c-3.3 1.1-6.4.4-8.5-1.8 2.2-1.9 2-4.9 2-9.1Z"/>
+      <path fill="#d5b9f1" d="M8 30.2c1.2-3.9 4.1-5.5 7.4-5.8h5.2c3.3.3 6.2 1.9 7.4 5.8a24 24 0 0 1-20 0Z"/>
+      <path fill="#fffdf8" d="M11.1 15.7c2.9-.5 5.2-2 7.2-4.8 1.9 2.4 4.1 4 6.6 4.8l-.4 3.4c-.6 3.6-3.3 6.1-6.5 6.1s-5.9-2.5-6.5-6.1Z"/>
+      <path d="M14.8 17.8h.2m6 0h.2m-5 3.4q1.8 1.2 3.6 0"/>
+    </symbol>
+    <symbol id="portrait-masculino" viewBox="0 0 36 36">
+      <rect x="1" y="1" width="34" height="34" rx="10" fill="#def3eb" stroke="none"/>
+      <path fill="#a9dfcd" d="M6.8 30.1c1.5-3.4 5-5.5 8.4-5.7h5.6c3.4.2 6.9 2.3 8.4 5.7a27 27 0 0 1-22.4 0Z"/>
+      <path fill="#fffdf8" d="M10.8 15c.4-4.3 3-6.6 7.2-6.6s6.8 2.3 7.2 6.6l-.3 4.5c-.3 3.6-3.1 6.1-6.9 6.1s-6.6-2.5-6.9-6.1Z"/>
+      <path fill="#558678" d="M11 16.7c-1.8-2.5-1.6-5.3 0-7.4l-.3-2.5 3.7 1c1.6-1.7 4.6-2.3 7.1-1.1l-.8 1.1c3.4.5 5.2 2.5 5 5.9l-.7 3c-2.5-1.1-4.4-2.6-5.5-4.3-2.5 2.1-5.4 3.5-8.5 4.3Z"/>
+      <path d="M14.7 18.7h.2m6.2 0h.2m-5.1 3.2q1.8 1.2 3.6 0"/>
+    </symbol>
     <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1.8 6M4 5v6h6"/></symbol>
     <symbol id="i-hanger" viewBox="0 0 24 24"><path d="M9.5 7a2.5 2.5 0 1 1 4.3 1.7L12 10.5v1l8.5 5a1.7 1.7 0 0 1-.9 3.2H4.4a1.7 1.7 0 0 1-.9-3.2l8.5-5"/></symbol>
     <symbol id="i-dress" viewBox="0 0 24 24"><path d="m8 3 1.5 2.5h5L16 3l2 2-2 5 4 10H4l4-10-2-5 2-2Zm0 7h8"/></symbol>
@@ -63,8 +77,14 @@
           <button type="button" class="text-button" id="clear-look" disabled><svg class="icon"><use href="#i-reset"/></svg> Limpar look</button>
         </div>
         <div class="model-switch" role="group" aria-label="Escolher personagem">
-          <button type="button" data-model="feminino" aria-pressed="true">Feminino</button>
-          <button type="button" data-model="masculino" aria-pressed="false">Masculino</button>
+          <button type="button" data-model="feminino" aria-pressed="true">
+            <svg class="model-portrait" aria-hidden="true"><use href="#portrait-feminino"/></svg>
+            Feminino
+          </button>
+          <button type="button" data-model="masculino" aria-pressed="false">
+            <svg class="model-portrait" aria-hidden="true"><use href="#portrait-masculino"/></svg>
+            Masculino
+          </button>
         </div>
         <div class="skin-control" role="group" aria-labelledby="skin-heading">
           <h3 id="skin-heading">Tom de pele</h3>

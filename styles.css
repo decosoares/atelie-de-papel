@@ -55,8 +55,9 @@ h2 { font-size: 1.25rem; font-weight: 850; letter-spacing: -.044em; }
 .pink { background: #fde8f4; color: #c63284; }
 .stage-panel { display: flex; flex-direction: column; }
 .model-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin-bottom: 12px; background: #f5f1f8; border-radius: 11px; }
-.model-switch button { min-height: 36px; border: 0; border-radius: 8px; background: transparent; font-size: .875rem; font-weight: 750; color: var(--muted); }
+.model-switch button { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 4px 6px; border: 0; border-radius: 8px; background: transparent; font-size: .875rem; font-weight: 750; color: var(--muted); }
 .model-switch button[aria-pressed="true"] { background: white; color: var(--violet-dark); box-shadow: 0 1px 4px #2b174220; }
+.model-portrait { display: block; flex: none; width: 32px; height: 32px; fill: none; stroke: #382a50; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 .skin-control { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 8px; margin-bottom: 10px; }
 .skin-control h3 { color: var(--muted); font-size: .84rem; font-weight: 750; }
 .skin-options { display: flex; align-items: center; gap: 2px; max-width: 100%; }
@@ -165,7 +166,6 @@ dialog li + li { margin-top: 9px; }
   .panel-heading { margin-bottom: 8px; }
   .section-icon { width: 33px; height: 33px; }
   .model-switch { margin-bottom: 8px; padding: 3px; }
-  .model-switch button { min-height: 32px; }
   .stage-panel { position: sticky; top: max(4px, env(safe-area-inset-top, 0px)); z-index: 2; }
   .stage { min-height: 214px; }
   .model-art { height: clamp(170px, 27dvh, 280px); margin-bottom: 24px; }

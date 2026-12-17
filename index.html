@@ -9,10 +9,12 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" href="icons/app-192.png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=5">
-  <script src="js/catalogo.js?v=4" defer></script>
+  <link rel="stylesheet" href="styles.css?v=7">
+  <script src="js/catalogo.js?v=5" defer></script>
   <script src="js/fantasias.js?v=4" defer></script>
-  <script src="js/provador.js?v=4" defer></script>
+  <script src="js/roupas-e-acessorios.js?v=1" defer></script>
+  <script src="js/bebe.js?v=1" defer></script>
+  <script src="js/provador.js?v=6" defer></script>
   <script src="js/instalacao.js?v=3" defer></script>
 </head>
 <body>
@@ -34,12 +36,20 @@
       <path fill="#558678" d="M11 16.7c-1.8-2.5-1.6-5.3 0-7.4l-.3-2.5 3.7 1c1.6-1.7 4.6-2.3 7.1-1.1l-.8 1.1c3.4.5 5.2 2.5 5 5.9l-.7 3c-2.5-1.1-4.4-2.6-5.5-4.3-2.5 2.1-5.4 3.5-8.5 4.3Z"/>
       <path d="M14.7 18.7h.2m6.2 0h.2m-5.1 3.2q1.8 1.2 3.6 0"/>
     </symbol>
+    <symbol id="portrait-bebe" viewBox="0 0 36 36">
+      <rect x="1" y="1" width="34" height="34" rx="10" fill="#fcebd9" stroke="none"/>
+      <path fill="#f5c296" d="M9.4 30c1.4-3.5 4.7-5.2 8.6-5.2s7.2 1.7 8.6 5.2a25 25 0 0 1-17.2 0Z"/>
+      <path fill="#fffdf8" d="M9.3 16.2c-3.7-.8-3.7 4.3 0 4.4m17.4-4.4c3.7-.8 3.7 4.3 0 4.4"/>
+      <path fill="#fffdf8" d="M9 16.1c0-5.7 3.6-8.6 9-8.6s9 2.9 9 8.6c0 5.4-3.5 9.4-9 9.4s-9-4-9-9.4Z"/>
+      <path d="M16 10.9c1.8-2.5 5.2-.8 3.4.9-.5.5-.9.5-1.7.5m-3.9 5.1h.2m8 0h.2m-6.3 3.5q2.1 1.7 4.2 0"/>
+    </symbol>
     <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1.8 6M4 5v6h6"/></symbol>
     <symbol id="i-hanger" viewBox="0 0 24 24"><path d="M9.5 7a2.5 2.5 0 1 1 4.3 1.7L12 10.5v1l8.5 5a1.7 1.7 0 0 1-.9 3.2H4.4a1.7 1.7 0 0 1-.9-3.2l8.5-5"/></symbol>
     <symbol id="i-dress" viewBox="0 0 24 24"><path d="m8 3 1.5 2.5h5L16 3l2 2-2 5 4 10H4l4-10-2-5 2-2Zm0 7h8"/></symbol>
     <symbol id="i-mask" viewBox="0 0 24 24"><path d="M3 8q4-1 8 2h2q4-3 8-2l-1 6q-1 4-5 3l-3-3-3 3q-4 1-5-3Zm4 4 2 1m8-1-2 1"/></symbol>
     <symbol id="i-hair" viewBox="0 0 24 24"><path d="M8 19c-3 0-4-1-4-3V9a8 8 0 0 1 16 0v7c0 2-1 3-4 3m-9-8c4-1 6-3 7-5 1 2 2 3 4 4m-1 3c0 4-2.3 7-5 7s-5-3-5-7"/></symbol>
     <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8 4c.6 1.8 2 2.6 4 2.6s3.4-.8 4-2.6l5 3-2.4 5-2.1-1v9H7.5v-9l-2.1 1L3 7l5-3Z"/></symbol>
+    <symbol id="i-underwear" viewBox="0 0 24 24"><path d="M4 6q8 2 16 0l1 7q-5 1-7 5h-4q-2-4-7-5l1-7Zm0 3q8 2 16 0"/></symbol>
     <symbol id="i-shoe" viewBox="0 0 24 24"><path d="M4 13c3-1 5-3 6-7l4 2-1 4 6 2c1 .3 2 1.3 2 2.5V19H3v-3.5c0-1.2.2-2 1-2.5Zm-1 3.5h18m-9-5-2 1m4 0-2 1"/></symbol>
     <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l2 12H3L5 8Zm4 2V7a3 3 0 1 1 6 0v3"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
@@ -85,12 +95,16 @@
             <svg class="model-portrait" aria-hidden="true"><use href="#portrait-masculino"/></svg>
             Masculino
           </button>
+          <button type="button" data-model="bebe" aria-pressed="false">
+            <svg class="model-portrait" aria-hidden="true"><use href="#portrait-bebe"/></svg>
+            Bebê
+          </button>
         </div>
         <div class="skin-control" role="group" aria-labelledby="skin-heading">
           <h3 id="skin-heading">Tom de pele</h3>
           <div class="skin-options">
             <div class="swatches skin-swatches" id="skin-swatches"></div>
-            <label class="skin-creator" title="Criar tom de pele">
+            <label class="color-creator" title="Criar tom de pele">
               <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
               <input type="color" id="custom-skin" value="#fffefa" aria-label="Criar tom de pele">
             </label>
@@ -124,14 +138,19 @@
             <button type="button" class="text-button" id="clear-piece" disabled><svg class="icon"><use href="#i-reset"/></svg> Limpar cor da peça</button>
           </div>
           <div class="palette-controls">
-            <div class="swatches" id="swatches" role="group" aria-label="Escolher cor"></div>
+            <div class="swatches" id="swatches" role="group" aria-label="Escolher cor">
+              <label class="color-creator paint-creator" title="Criar cor de pintura">
+                <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
+                <input type="color" id="custom-color" value="#956ac9" aria-label="Criar cor de pintura">
+              </label>
+            </div>
             <button type="button" class="eraser" id="eraser" aria-pressed="false"><svg class="icon"><use href="#i-eraser"/></svg><span>Borracha</span></button>
           </div>
         </section>
       </section>
     </div>
 
-    <p class="quick-tip"><span class="tip-icon"><svg class="icon"><use href="#i-hand"/></svg></span><span><strong>Dica</strong> Toque ou arraste para vestir. Depois, escolha uma cor e toque em uma parte da peça para pintar.</span></p>
+    <p class="quick-tip"><span class="tip-icon"><svg class="icon"><use href="#i-hand"/></svg></span><span><strong>Dica</strong> Toque em uma peça<span class="drag-instruction"> ou arraste a ilustração até o palco</span> para vestir. Depois, escolha uma cor e toque na peça ou no cabelo para pintar.</span></p>
     <p class="sr-only" id="announcement" role="status"></p>
   </main>
 
@@ -141,9 +160,9 @@
       <form method="dialog"><button class="dialog-close" aria-label="Fechar"><svg class="icon"><use href="#i-close"/></svg></button></form>
     </div>
     <ol>
-      <li>Escolha um personagem e toque em uma peça do guarda-roupa ou arraste a ilustração até o palco.</li>
+      <li>Escolha um personagem e toque em uma peça do guarda-roupa<span class="drag-instruction"> ou arraste a ilustração até o palco</span>.</li>
       <li>Em “Tom de pele”, escolha uma cor pronta ou use o botão + para criar a sua.</li>
-      <li>Escolha uma cor e toque em uma área da roupa para preencher. Use a borracha para voltar uma área ao branco.</li>
+      <li>Escolha uma cor da paleta ou use o botão + para criar uma cor. Toque no cabelo ou em uma área da peça no palco para pintar. Use a borracha para voltar a área ao branco.</li>
       <li>Selecione uma peça na lista abaixo do palco para limpar todas as cores dela. Use o × para tirar a peça ou “Limpar look” para tirar todas.</li>
     </ol>
   </dialog>

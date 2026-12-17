@@ -4,9 +4,12 @@
   const { categories, layers, models, pieces, palette, skinTones } = window.Atelie;
   const byId = Object.fromEntries(pieces.map(piece => [piece.id, piece]));
   const byCategory = Object.fromEntries(categories.map(category => [category.id, category]));
+  const defaultHair = { masculino: byId["cabelo-curto"] };
   const newLook = () => ({ worn: new Map(), colors: new Map(), selected: null, skinTone: skinTones[0][1] });
-  const looks = { feminino: newLook(), masculino: newLook() };
+  const looks = Object.fromEntries(Object.keys(models).map(id => [id, newLook()]));
   const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+  const dragViewport = matchMedia("(min-width: 831px) and (hover: hover) and (pointer: fine)");
+  const touchPointer = matchMedia("(any-pointer: coarse)");
 
   const ui = {
     modelSwitch: document.querySelector(".model-switch"),
@@ -21,6 +24,7 @@
     catalog: document.querySelector("#catalog"),
     pieceCount: document.querySelector("#piece-count"),
     swatches: document.querySelector("#swatches"),
+    customColor: document.querySelector("#custom-color"),
     eraser: document.querySelector("#eraser"),
     clearPiece: document.querySelector("#clear-piece"),
     announcement: document.querySelector("#announcement"),
@@ -28,12 +32,14 @@
   };
 
   let model = "feminino";
+  let modelName = "Feminino";
   let category = "vestidos";
   let color = palette[0][1];
   let drag = null;
   let paintTap = null;
   let ignoreClick = false;
   const look = () => looks[model];
+  const wornIn = slot => look().worn.get(slot) ?? (slot === "hair" ? defaultHair[model] : undefined);
 
   function swatchButtons(colors) {
     return colors.map(([name, hex]) => `
@@ -83,7 +89,9 @@
 
   function renderStage() {
     const slots = look().worn;
-    const worn = [...slots.values()].sort((a, b) => layers[a.slot] - layers[b.slot]);
+    const worn = [...slots.values()];
+    if (!slots.has("hair") && defaultHair[model]) worn.push(defaultHair[model]);
+    worn.sort((a, b) => layers[a.slot] - layers[b.slot]);
     const back = worn.filter(piece => piece.back.length).map(piece => drawPiece(piece, { stage: true, section: "back" }));
     const front = [
       ...worn.map(piece => ({ order: layers[piece.slot], art: drawPiece(piece, { stage: true }) })),
@@ -91,19 +99,20 @@
         order: layers.headpiece, art: drawPiece(piece, { stage: true, section: "head" }),
       })),
     ].sort((a, b) => a.order - b.order);
+    ui.drawing.setAttribute("viewBox", model === "bebe" ? "20 53 220 307" : "0 0 260 400");
     ui.drawing.innerHTML = back.join("") + models[model] + front.map(layer => layer.art).join("");
     ui.drawing.classList.toggle("has-hair", slots.has("hair"));
-    ui.drawing.classList.toggle("covers-top", slots.has("top") || slots.has("outfit"));
-    ui.drawing.classList.toggle("covers-bottom", slots.has("bottom") || slots.has("outfit"));
-    ui.drawing.setAttribute("aria-label", "Modelo " + model + " no palco");
-    ui.dropLabel.hidden = worn.length > 0;
-    ui.clearLook.disabled = worn.length === 0;
+    ui.drawing.classList.toggle("covers-top", slots.has("underTop") || slots.has("top") || slots.has("outfit"));
+    ui.drawing.classList.toggle("covers-bottom", slots.has("underBottom") || slots.has("bottom") || slots.has("outfit"));
+    ui.drawing.setAttribute("aria-label", `${modelName} no palco`);
+    ui.dropLabel.hidden = slots.size > 0;
+    ui.clearLook.disabled = slots.size === 0;
     ui.lookList.innerHTML = worn.length === 0
       ? '<span class="empty-look">Nenhuma peça no look</span>'
       : worn.map(piece => `
         <span class="look-chip">
           <button type="button" data-select="${piece.id}" aria-pressed="false">${piece.name}</button>
-          <button type="button" data-remove="${piece.id}" aria-label="Tirar ${piece.name}">${icon("close")}</button>
+          ${piece === defaultHair[model] ? "" : `<button type="button" data-remove="${piece.id}" aria-label="Tirar ${piece.name}">${icon("close")}</button>`}
         </span>`).join("");
     renderSelection();
   }
@@ -136,7 +145,7 @@
     ui.pieceCount.textContent = current.length + (current.length === 1 ? " peça" : " peças");
     ui.catalog.setAttribute("aria-label", byCategory[category].label);
     ui.catalog.innerHTML = current.map(piece => {
-      const worn = look().worn.get(piece.slot) === piece;
+      const worn = wornIn(piece.slot) === piece;
       return `
         <button type="button" class="piece" data-item="${piece.id}" aria-pressed="${worn}" aria-label="Vestir ${piece.name}">
           <span class="piece-illustration" style="--tint:${piece.tint}">
@@ -152,7 +161,7 @@
   function updateCatalogMarks() {
     for (const button of ui.catalog.querySelectorAll("[data-item]")) {
       const piece = byId[button.dataset.item];
-      const worn = look().worn.get(piece.slot) === piece;
+      const worn = wornIn(piece.slot) === piece;
       button.setAttribute("aria-pressed", worn);
       button.querySelector(".piece-mark").innerHTML = icon(worn ? "check" : "plus");
     }
@@ -170,7 +179,8 @@
     } else if (piece.slot === "top" || piece.slot === "bottom") {
       worn.delete("outfit");
     }
-    worn.set(piece.slot, piece);
+    if (piece === defaultHair[model]) worn.delete(piece.slot);
+    else worn.set(piece.slot, piece);
     look().selected = piece.id;
     renderStage();
     updateCatalogMarks();
@@ -217,16 +227,21 @@
       swatch.setAttribute("aria-pressed", swatch.dataset.color === color);
     }
     ui.eraser.setAttribute("aria-pressed", color === null);
+    const isCustom = color !== null && !palette.some(([, hex]) => hex === color);
+    const picker = ui.customColor.parentElement;
+    picker.classList.toggle("is-custom", isCustom);
+    if (isCustom) ui.customColor.value = color;
+    picker.style.setProperty("--custom-color", color);
   }
 
   function startDrag(event) {
     if (drag) return;
     ignoreClick = false;
+    if (event.pointerType !== "mouse" || !document.body.classList.contains("can-drag")) return;
     const card = event.target.closest("[data-item]");
     if (!card || event.button !== 0 || !event.isPrimary) return;
-    if (event.pointerType !== "mouse" && !event.target.closest(".piece-illustration")) return;
     drag = {
-      card, piece: byId[card.dataset.item], pointerId: event.pointerId,
+      piece: byId[card.dataset.item], pointerId: event.pointerId,
       x: event.clientX, y: event.clientY, preview: null,
     };
     card.setPointerCapture(event.pointerId);
@@ -256,16 +271,9 @@
 
   function stopDrag(event) {
     if (!drag || (event && event.pointerId !== drag.pointerId)) return;
-    const { card, piece, preview } = drag;
+    const { piece, preview } = drag;
     drag = null;
-    if (!preview) {
-      if (event?.type === "pointerup" && event.pointerType === "touch" &&
-          card.contains(document.elementFromPoint(event.clientX, event.clientY))) {
-        ignoreClick = true;
-        wear(piece);
-      }
-      return;
-    }
+    if (!preview) return;
 
     const shouldWear = event?.type === "pointerup" && canDrop(event);
     ignoreClick = true;
@@ -275,10 +283,18 @@
     if (shouldWear) wear(piece);
   }
 
+  function updateDragAvailability() {
+    const canDrag = dragViewport.matches && !touchPointer.matches;
+    document.body.classList.toggle("can-drag", canDrag);
+    if (!canDrag) stopDrag();
+  }
+
   ui.modelSwitch.addEventListener("click", event => {
     const button = event.target.closest("[data-model]");
     if (!button || button.dataset.model === model) return;
+    stopDrag();
     model = button.dataset.model;
+    modelName = button.textContent.trim();
     for (const option of ui.modelSwitch.querySelectorAll("[data-model]")) {
       option.setAttribute("aria-pressed", option === button);
     }
@@ -286,7 +302,7 @@
     renderStage();
     renderCategories();
     renderCatalog();
-    announce("Modelo " + model + " no palco.");
+    announce(`${modelName} no palco.`);
   });
 
   ui.skinSwatches.innerHTML = swatchButtons(skinTones);
@@ -314,6 +330,9 @@
     renderCatalog();
   });
 
+  dragViewport.addEventListener("change", updateDragAvailability);
+  touchPointer.addEventListener("change", updateDragAvailability);
+  updateDragAvailability();
   ui.catalog.addEventListener("pointerdown", startDrag);
   ui.catalog.addEventListener("pointermove", moveDrag);
   ui.catalog.addEventListener("pointerup", stopDrag);
@@ -355,11 +374,14 @@
     announce("As cores da peça foram limpas.");
   });
 
-  ui.swatches.innerHTML = swatchButtons(palette);
+  ui.swatches.insertAdjacentHTML("afterbegin", swatchButtons(palette));
   ui.swatches.addEventListener("click", event => {
     const swatch = event.target.closest("[data-color]");
     if (swatch) selectColor(swatch.dataset.color);
   });
+  for (const event of ["click", "input", "change"]) {
+    ui.customColor.addEventListener(event, () => selectColor(ui.customColor.value));
+  }
   ui.eraser.addEventListener("click", () => selectColor(null));
   ui.drawing.addEventListener("pointerdown", event => {
     const area = event.target.closest("[data-part]");

@@ -8,13 +8,15 @@
     { id: "fantasias", label: "Fantasias", icon: "mask" },
     { id: "cabelos", label: "Cabelos", icon: "hair" },
     { id: "roupas", label: "Roupas", icon: "shirt" },
+    { id: "intimas", label: "Íntimas", icon: "underwear" },
     { id: "calcados", label: "Calçados", icon: "shoe" },
     { id: "acessorios", label: "Acessórios", icon: "bag" },
   ];
 
   const layers = {
-    shoes: 20, bottom: 30, top: 40,
-    outfit: 45, jacket: 50, hair: 55, headpiece: 58, hat: 60, bag: 65,
+    underBottom: 10, underTop: 15, shoes: 20, bottom: 30, top: 40,
+    outfit: 45, waist: 47, jacket: 50, neck: 52, wrist: 53, hair: 55,
+    headpiece: 58, hat: 60, face: 62, bag: 65,
   };
 
   const part = (label, path) => ({ label, path });
@@ -61,8 +63,6 @@
       <path class="detail under-bottom" d="M94 193q36 6 72 0m-36 5v15"/>
       <path class="detail" d="m110 291 1 7m39-7-1 7"/>
       ${head}
-      <path fill="#fffefa" d="M103 53c-3-5-4-12-2-18-3-5 2-12 7-16 9-7 16-5 20-4 6-6 21-1 28 8 6 8 6 21 2 30l-4 2-1-13c-14 0-25-3-31-12-3 5-8 8-15 10l-1 15Z"/>
-      <path class="detail" d="M107 33q6-1 12-8m8 2q7 8 19 8m-26-11q3-5 10-5"/>
     </g>`,
   };
 
@@ -141,6 +141,19 @@
     part("Coque", "M116 20c-6-9 1-18 13-18s19 8 14 18Z"),
     part("Cabelo preso", "M103 56c-6-9-5-22 3-31 11-13 36-13 47 0 8 9 9 22 3 31l-3-1-2-11q-21-2-25-14-7 12-17 14l-3 12Z"),
   ], "M122 12q7-8 15 0m-11 11q-6 12-17 13m24-12q5 10 16 12");
+
+  add("cabelo-curto", "Curto penteado", "cabelos", "hair", masc, "91 6 78 55", [
+    part("Cabelo", "M103 53c-3-5-4-12-2-18-3-5 2-12 7-16 9-7 16-5 20-4 6-6 21-1 28 8 6 8 6 21 2 30l-4 2-1-13c-14 0-25-3-31-12-3 5-8 8-15 10l-1 15Z"),
+  ], "M107 33q6-1 12-8m8 2q7 8 19 8m-26-11q3-5 10-5");
+
+  add("cabelo-topete", "Topete", "cabelos", "hair", masc, "91 4 76 54", [
+    part("Laterais", "M105 51q-8-8-5-20l16-8h31l12 10q3 10-3 18l-3-1-2-14h-42l-2 16Z"),
+    part("Topete", "M102 37c-11-9-5-20 6-23 9-3 24 6 37-5 6 7 3 12 0 15 7-1 12 3 14 9-17 0-26 10-40 6-6-2-10-2-17-2Z"),
+  ], "M104 25q5-6 18-1 13 4 24-3m-37 9q9-2 17 2");
+
+  add("cabelo-cachos-curtos", "Cachos curtos", "cabelos", "hair", masc, "89 6 82 54", [
+    part("Cachos", "M105 53q-7 0-7-8-9-3-4-12-2-8 7-11 1-8 11-7 6-10 16-4 9-6 17 2 11-1 13 8 9 2 6 12 5 7-3 12-1 8-7 8l-2-11q-6 1-10-4-7 5-13-1-7 6-14 2-2 5-8 4Z"),
+  ], "M103 29q4-5 9-1m6-7q5-6 10-1m7 6q5-6 10-1m5 6q5-4 8 0");
 
   function pants(id, name, people, left, right, notes) {
     add(id, name, "roupas", "bottom", people, "83 168 94 205", [
@@ -320,7 +333,7 @@
     ["Rosa", "#ef5498"], ["Vermelho", "#f15865"], ["Laranja", "#f89649"],
     ["Amarelo", "#f8ca47"], ["Verde", "#65bc76"], ["Turquesa", "#46c8c0"],
     ["Azul", "#5a94f4"], ["Roxo", "#9163ed"], ["Lilás", "#c88aeb"],
-    ["Grafite", "#483c5a"], ["Branco", "#ffffff"],
+    ["Grafite", "#483c5a"], ["Castanho", "#714638"], ["Preto", "#25212b"], ["Branco", "#ffffff"],
   ];
   const skinTones = [
     ["Papel", "#fffefa"], ["Claro rosado", "#f8dbc9"], ["Claro dourado", "#eac3a0"],
